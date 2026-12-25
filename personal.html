@@ -1,0 +1,283 @@
+<!doctype html>
+<!--
+    KRPJ PORTFOLIO PAGE: PERSONAL
+    Shared profile/content data lives in data/site-data.js.
+    Layout styles live in css/.
+-->
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Personal — Pradeep Jha</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- DM Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Sci-Fi Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Theme Preload -->
+    <script id="krpj-theme-preload">
+      try {
+        if (localStorage.getItem("krpj-theme") === "light") {
+          document.documentElement.classList.add("light-theme");
+        }
+      } catch (e) {}
+    </script>
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body data-interface="neon-afterdark">
+    <!-- ==========================================
+         HEADER / NAVIGATION
+    =========================================== -->
+
+    <header class="site-header">
+      <a class="brand" href="index.html"> KRPJ<span>.</span> </a>
+
+      <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="services.html">Services</a>
+        <a class="active" href="personal.html">Personal</a>
+        <a href="playground.html">Playground</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <button class="theme-toggle" aria-label="Toggle colour theme">◐</button>
+    </header>
+
+    <!-- ==========================================
+         MAIN CONTENT
+    =========================================== -->
+
+    <main>
+      <!-- ======================================
+             PAGE HERO
+        ======================================= -->
+
+      <section class="page-hero wrap">
+        <p class="eyebrow">PERSONAL / 04</p>
+
+        <h1>
+          Beyond the<br />
+          <em>professional.</em>
+        </h1>
+
+        <p class="page-intro">
+          A small collection of things I enjoy: books, music, ideas and the
+          occasional quiet moment.
+        </p>
+      </section>
+
+      <!-- ======================================
+             READING SHELF
+        ======================================= -->
+
+      <section class="section wrap">
+        <p class="eyebrow">THE READING SHELF</p>
+
+        <h2>Books I keep <em>close.</em></h2>
+
+        <div class="book-grid" data-render="books">
+          <!-- Book 1: Tamas -->
+          <article class="book-card">
+            <div class="book-cover cover-red">
+              <span>भीष्म साहनी</span>
+              <b>तमस</b>
+              <small>उपन्यास</small>
+            </div>
+
+            <h3>Tamas</h3>
+            <p>Bhisham Sahni</p>
+          </article>
+
+          <!-- Book 2: Godan -->
+          <article class="book-card">
+            <div class="book-cover cover-cream">
+              <span>मुंशी प्रेमचंद</span>
+              <b>गोदान</b>
+              <small>उपन्यास</small>
+            </div>
+
+            <h3>Godan</h3>
+            <p>Munshi Premchand</p>
+          </article>
+
+          <!-- Book 3: Gaban -->
+          <article class="book-card">
+            <div class="book-cover cover-olive">
+              <span>मुंशी प्रेमचंद</span>
+              <b>गबन</b>
+              <small>उपन्यास</small>
+            </div>
+
+            <h3>Gaban</h3>
+            <p>Munshi Premchand</p>
+          </article>
+
+          <!-- Book 4: Atomic Habits -->
+          <article class="book-card">
+            <div class="book-cover cover-blue">
+              <span>JAMES CLEAR</span>
+              <b>
+                ATOMIC<br />
+                HABITS
+              </b>
+              <small>AN EASY &amp; PROVEN WAY</small>
+            </div>
+
+            <h3>Atomic Habits</h3>
+            <p>James Clear</p>
+          </article>
+
+          <!-- Book 5: India After Gandhi -->
+          <article class="book-card">
+            <div class="book-cover cover-sand">
+              <span>RAMACHANDRA GUHA</span>
+              <b>
+                INDIA<br />
+                AFTER<br />
+                GANDHI
+              </b>
+              <small> THE HISTORY OF THE WORLD'S LARGEST DEMOCRACY </small>
+            </div>
+
+            <h3>India After Gandhi</h3>
+            <p>Ramachandra Guha</p>
+          </article>
+
+          <!-- Book 6: The Righteous Mind -->
+          <article class="book-card">
+            <div class="book-cover cover-violet">
+              <span>JONATHAN HAIDT</span>
+              <b>
+                THE<br />
+                RIGHTEOUS<br />
+                MIND
+              </b>
+              <small>
+                WHY GOOD PEOPLE ARE DIVIDED BY POLITICS AND RELIGION
+              </small>
+            </div>
+
+            <h3>The Righteous Mind</h3>
+            <p>Jonathan Haidt</p>
+          </article>
+        </div>
+
+        <p class="small-note">
+          Book-cover-inspired artwork is illustrative, not a reproduction of
+          official editions.
+        </p>
+      </section>
+
+      <!-- ======================================
+             MUSIC / LISTENING NOTES
+        ======================================= -->
+
+      <section class="section section-muted">
+        <div class="wrap two-col">
+          <div>
+            <p class="eyebrow">LISTENING NOTES</p>
+
+            <h2>Music that <em>stays.</em></h2>
+          </div>
+
+          <!-- Music List -->
+          <div class="music-list" data-render="music">
+            <div>
+              <span>01</span>
+
+              <h3>Indian classical music</h3>
+
+              <p>Tradition, improvisation and attentive listening.</p>
+            </div>
+
+            <div>
+              <span>02</span>
+
+              <h3>Nada Aradhana — Isha</h3>
+
+              <p>A contemplative musical experience.</p>
+            </div>
+
+            <div>
+              <span>03</span>
+
+              <h3>Gregorian chants</h3>
+
+              <p>Atmospheric, meditative vocal music.</p>
+            </div>
+
+            <div>
+              <span>04</span>
+
+              <h3>Qawwali</h3>
+
+              <p>Powerful devotional expression and rhythm.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================
+             PERSONAL NOTE
+        ======================================= -->
+
+      <section class="section wrap thought-section">
+        <p class="eyebrow">A PERSONAL NOTE</p>
+
+        <blockquote>“A reader, a thinker and a lifelong learner.”</blockquote>
+
+        <p class="muted">A simple description, still a work in progress.</p>
+      </section>
+    </main>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="index.html"> KRPJ<span>.</span> </a>
+
+        <p>Built with curiosity, care &amp; a little code.</p>
+
+        <div class="footer-links">
+          <a href="https://github.com/krpj"> GitHub ↗ </a>
+
+          <a href="https://linkedin.com/in/krpj"> LinkedIn ↗ </a>
+
+          <a href="mailto:krpj.osho@gmail.com"> Email ↗ </a>
+        </div>
+
+        <small> © <span data-year></span> Pradeep Jha </small>
+      </div>
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT
+    =========================================== -->
+
+    <script src="data/site-data.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

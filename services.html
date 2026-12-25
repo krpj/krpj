@@ -1,0 +1,198 @@
+<!doctype html>
+<!--
+    KRPJ PORTFOLIO PAGE: SERVICES.
+    Shared profile/content data lives in data/site-data.js;
+    layout styles live in css/.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Services — Pradeep Jha</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+
+    <script id="krpj-theme-preload">
+      try {
+        if (localStorage.getItem("krpj-theme") === "light") {
+          document.documentElement.classList.add("light-theme");
+        }
+      } catch (e) {}
+    </script>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body data-interface="neon-afterdark">
+    <!-- SITE HEADER -->
+    <header class="site-header">
+      <a class="brand" href="index.html"> KRPJ<span>.</span> </a>
+
+      <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a class="active" href="services.html">Services</a>
+        <a href="personal.html">Personal</a>
+        <a href="playground.html">Playground</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <button class="theme-toggle" aria-label="Toggle colour theme">◐</button>
+    </header>
+
+    <!--
+        MAIN CONTENT:
+        Page-specific structure; editable words and repeatable
+        records are sourced from data/site-data.js where marked.
+    -->
+    <main>
+      <!-- PAGE HERO -->
+      <section class="page-hero wrap">
+        <p class="eyebrow">SERVICES / 03</p>
+
+        <h1>
+          Useful solutions<br />
+          for <em>everyday work.</em>
+        </h1>
+
+        <p class="page-intro">
+          I enjoy helping people and businesses organise information, improve
+          routine processes and solve practical technology problems.
+        </p>
+      </section>
+
+      <!-- SERVICES GRID -->
+      <section class="section wrap">
+        <div class="service-grid" data-render="services">
+          <article class="service-card">
+            <span>01 / DATA</span>
+            <h2>Business data organisation</h2>
+            <p>
+              Structuring records, cleaning data and creating organised
+              spreadsheet-based information systems.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <span>02 / SPREADSHEETS</span>
+            <h2>Excel &amp; Google Sheets solutions</h2>
+            <p>
+              Custom trackers, reports, dashboards and practical spreadsheet
+              tools for day-to-day operations.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <span>03 / AUTOMATION</span>
+            <h2>Workflow automation</h2>
+            <p>
+              Identifying repetitive tasks and automating suitable steps using
+              spreadsheet features and scripts.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <span>04 / ACCOUNTING</span>
+            <h2>Personal finance systems</h2>
+            <p>
+              Simple spreadsheet-based tools to record, organise and review
+              personal financial activity.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <span>05 / COMPUTER SYSTEMS</span>
+            <h2>Computer setup &amp; support</h2>
+            <p>
+              Help with installing, configuring and troubleshooting desktop
+              computer systems and software.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <span>06 / LINUX</span>
+            <h2>Linux installation &amp; customisation</h2>
+            <p>
+              Linux setup and desktop configuration assistance, depending on the
+              system and requirement.
+            </p>
+          </article>
+
+          <article class="service-card">
+            <span>07 / TUTORING</span>
+            <h2>Computer &amp; school tutoring</h2>
+            <p>
+              One-to-one tutoring in computer fundamentals and academic subjects
+              for students up to Class 10, with lessons adapted to the student’s
+              level and learning needs.
+            </p>
+          </article>
+        </div>
+
+        <p class="small-note">
+          Services are offered according to project scope, availability and a
+          mutually agreed understanding of requirements. I do not claim
+          specialist or licensed professional status where it has not been
+          established.
+        </p>
+      </section>
+
+      <!-- CONTACT CTA -->
+      <section class="section section-muted">
+        <div class="wrap cta-row">
+          <div>
+            <p class="eyebrow">HAVE A REQUIREMENT?</p>
+
+            <h2>
+              Let's discuss a<br />
+              <em>practical solution.</em>
+            </h2>
+          </div>
+
+          <a class="button button-primary" href="contact.html">
+            Contact me ↗
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- SITE FOOTER -->
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="index.html"> KRPJ<span>.</span> </a>
+
+        <p>Built with curiosity, care &amp; a little code.</p>
+
+        <div class="footer-links">
+          <a href="https://github.com/krpj">GitHub ↗</a>
+          <a href="https://linkedin.com/in/krpj">LinkedIn ↗</a>
+          <a href="mailto:krpj.osho@gmail.com">Email ↗</a>
+        </div>
+
+        <small> © <span data-year></span> Pradeep Jha </small>
+      </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script src="data/site-data.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

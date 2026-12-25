@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>About — Pradeep Jha</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Theme Preload -->
+    <script id="krpj-theme-preload">
+      try {
+        if (localStorage.getItem("krpj-theme") === "light") {
+          document.documentElement.classList.add("light-theme");
+        }
+      } catch (e) {}
+    </script>
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body data-interface="neon-afterdark">
+    <!-- Header -->
+    <header class="site-header">
+      <a class="brand" href="index.html"> KRPJ<span>.</span> </a>
+
+      <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a class="active" href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="services.html">Services</a>
+        <a href="personal.html">Personal</a>
+        <a href="playground.html">Playground</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <button class="theme-toggle" aria-label="Toggle colour theme">◐</button>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Page Hero -->
+      <section class="page-hero wrap">
+        <p class="eyebrow">ABOUT / 01</p>
+
+        <h1>
+          A little context.<br />
+          <em>A lot of curiosity.</em>
+        </h1>
+
+        <p class="page-intro">
+          A professional shaped by business operations, practical
+          problem-solving and an enduring interest in technology.
+        </p>
+      </section>
+
+      <!-- My Story -->
+      <section class="section wrap two-col">
+        <div>
+          <p class="eyebrow">MY STORY</p>
+
+          <h2>
+            Making everyday work<br />
+            <em>work better.</em>
+          </h2>
+        </div>
+
+        <div class="body-copy">
+          <p data-about-story>
+            I’m Pradeep Jha, based in Kolkata, West Bengal. I work as a Finance
+            Executive at Hariom Agro Foods Pvt. Ltd., where my responsibilities
+            include day-to-day accounting work and import-export documentation.
+          </p>
+
+          <p>
+            Alongside regular finance work, I have developed Google Sheets-based
+            systems to address business requirements. Building these practical
+            tools has strengthened my interest in automation, programming and
+            technology.
+          </p>
+
+          <p>
+            I also have a Diploma in Cybersecurity and enjoy learning about
+            computer systems, Linux and the wider technology ecosystem.
+          </p>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="section section-muted">
+        <div class="wrap">
+          <p class="eyebrow">EDUCATION</p>
+
+          <h2>Learning, <em>step by step.</em></h2>
+
+          <div class="timeline" data-render="education"></div>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section class="section wrap">
+        <p class="eyebrow">EXPERIENCE</p>
+
+        <h2>Professional <em>experience.</em></h2>
+
+        <div class="experience-card">
+          <div>
+            <span class="tag">CURRENT ROLE</span>
+
+            <h3 data-experience-role>Finance Executive</h3>
+
+            <p class="muted" data-experience-company>
+              Hariom Agro Foods Pvt. Ltd.
+            </p>
+          </div>
+
+          <ul class="clean-list" data-render="experience-duties"></ul>
+        </div>
+      </section>
+
+      <!-- Skills & Tools -->
+      <section class="section section-muted">
+        <div class="wrap">
+          <p class="eyebrow">SKILLS &amp; TOOLS</p>
+
+          <h2>A practical <em>toolkit.</em></h2>
+
+          <div class="skill-groups" data-render="skills"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="index.html"> KRPJ<span>.</span> </a>
+
+        <p>Built with curiosity, care &amp; a little code.</p>
+
+        <div class="footer-links">
+          <a href="https://github.com/krpj">GitHub ↗</a>
+          <a href="https://linkedin.com/in/krpj">LinkedIn ↗</a>
+          <a href="mailto:krpj.osho@gmail.com">Email ↗</a>
+        </div>
+
+        <small> © <span data-year></span> Pradeep Jha </small>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="data/site-data.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

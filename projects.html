@@ -1,0 +1,142 @@
+<!doctype html>
+<!-- KRPJ PORTFOLIO PAGE: PROJECTS.
+     Shared profile/content data lives in data/site-data.js;
+     layout styles live in css/.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- DM Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Projects — Pradeep Jha</title>
+
+    <!-- Sci-fi Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Theme Preload -->
+    <script id="krpj-theme-preload">
+      try {
+        if (localStorage.getItem("krpj-theme") === "light") {
+          document.documentElement.classList.add("light-theme");
+        }
+      } catch (e) {}
+    </script>
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body data-interface="neon-afterdark">
+    <!-- =========================
+         SITE HEADER
+    ========================== -->
+    <header class="site-header">
+      <a class="brand" href="index.html"> KRPJ<span>.</span> </a>
+
+      <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a class="active" href="projects.html">Projects</a>
+        <a href="services.html">Services</a>
+        <a href="personal.html">Personal</a>
+        <a href="playground.html">Playground</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <button class="theme-toggle" aria-label="Toggle colour theme">◐</button>
+    </header>
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+    <main>
+      <!-- Page Hero -->
+      <section class="page-hero wrap">
+        <p class="eyebrow">PROJECTS / 02</p>
+
+        <h1>
+          Ideas made<br />
+          <em>practical.</em>
+        </h1>
+
+        <p class="page-intro">
+          A selection of systems, automations and hands-on technical work. More
+          details and demonstrations will be added over time.
+        </p>
+      </section>
+
+      <!-- Dynamic Projects List -->
+      <section
+        class="section wrap project-list"
+        data-render="projects"
+      ></section>
+
+      <!-- GitHub Call to Action -->
+      <section class="section section-muted">
+        <div class="wrap cta-row">
+          <div>
+            <p class="eyebrow">MORE WORK IN PROGRESS</p>
+
+            <h2>
+              See what I'm building<br />
+              <em>on GitHub.</em>
+            </h2>
+          </div>
+
+          <a
+            class="button button-primary"
+            href="https://github.com/krpj"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Visit GitHub ↗
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================
+         SITE FOOTER
+    ========================== -->
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="index.html"> KRPJ<span>.</span> </a>
+
+        <p>Built with curiosity, care &amp; a little code.</p>
+
+        <div class="footer-links">
+          <a href="https://github.com/krpj"> GitHub ↗ </a>
+
+          <a href="https://linkedin.com/in/krpj"> LinkedIn ↗ </a>
+
+          <a href="mailto:krpj.osho@gmail.com"> Email ↗ </a>
+        </div>
+
+        <small> © <span data-year></span> Pradeep Jha </small>
+      </div>
+    </footer>
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+    <script src="data/site-data.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1007 @@
+/*
+ * KRPJ PLAYGROUND COMPONENTS
+ * --------------------------
+ * Styles for game tabs, panels, board layouts, controls and status messages.
+ * Game rules and behavior are implemented separately in js/games.js.
+ * Palette values inherit from the global CSS custom properties.
+ */
+
+/* =========================================================
+   GAME TABS
+   ========================================================= */
+
+.game-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 24px;
+}
+
+.game-tab,
+.small-button {
+  background: rgba(5, 17, 18, 0.8);
+  border: 1px solid #1a5549;
+  color: var(--muted);
+  padding: 11px 15px;
+  font:
+    0.72rem "Share Tech Mono",
+    monospace;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.game-tab.active,
+.game-tab:hover,
+.small-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow:
+    0 0 18px #39ffb01e,
+    inset 0 0 15px #39ffb00d;
+}
+
+/* =========================================================
+   GAME PANELS
+   ========================================================= */
+
+.game-panel {
+  display: none;
+  border: 1px solid #1d6654;
+  background: linear-gradient(
+    145deg,
+    rgba(8, 27, 26, 0.97),
+    rgba(5, 13, 19, 0.98)
+  );
+  padding: clamp(18px, 4vw, 34px);
+  min-height: 460px;
+  box-shadow:
+    0 20px 65px #0005,
+    inset 0 0 45px #39ffb008;
+}
+
+.game-panel.active {
+  display: block;
+  animation: panelIn 0.35s ease;
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0.3;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =========================================================
+   GAME HEADINGS AND STATUS
+   ========================================================= */
+
+.game-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.game-heading .eyebrow {
+  margin-bottom: 8px;
+}
+
+.game-heading h2 {
+  font:
+    600 clamp(1.4rem, 3vw, 2rem) "Orbitron",
+    sans-serif;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.game-heading p {
+  margin: 5px 0;
+}
+
+.game-heading .muted {
+  font-size: 1rem;
+}
+
+.game-status {
+  text-align: center;
+  color: var(--accent);
+  font:
+    0.82rem "Share Tech Mono",
+    monospace;
+  margin: 25px 0;
+  text-shadow: 0 0 14px #39ffb04d;
+  min-height: 1.4em;
+}
+
+.game-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.game-hint {
+  text-align: center;
+  color: #6c9b8e;
+  font:
+    0.65rem "Share Tech Mono",
+    monospace;
+  letter-spacing: 0.08em;
+  margin: 22px 0 0;
+}
+
+.game-hint b {
+  color: var(--accent);
+}
+
+.game-hint span {
+  color: var(--accent2);
+  padding: 0 8px;
+}
+
+/* =========================================================
+   TIC-TAC-TOE
+   ========================================================= */
+
+.ttt-board {
+  width: min(100%, 360px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.ttt-cell {
+  aspect-ratio: 1;
+  background: linear-gradient(145deg, #0b2220, #071114);
+  border: 1px solid #205747;
+  color: var(--accent);
+  font:
+    600 clamp(2.4rem, 9vw, 4rem) "Orbitron",
+    sans-serif;
+  cursor: pointer;
+  transition: 0.18s;
+}
+
+.ttt-cell:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: #10372d;
+  box-shadow:
+    inset 0 0 28px #39ffb01c,
+    0 0 16px #39ffb025;
+}
+
+.ttt-cell:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.ttt-cell.mark-x {
+  color: #49ffc0;
+  text-shadow: 0 0 20px #39ffb0;
+}
+
+.ttt-cell.mark-o {
+  color: #ff67d2;
+  text-shadow: 0 0 20px #ff4cc9;
+}
+
+/* =========================================================
+   SNAKE
+   ========================================================= */
+
+#snake-canvas {
+  display: block;
+  width: min(100%, 400px);
+  height: auto;
+  margin: auto;
+  border: 1px solid #1c765c;
+  box-shadow: 0 0 30px #39ffb018;
+  touch-action: none;
+}
+
+/* =========================================================
+   SUDOKU
+   ========================================================= */
+
+.sudoku-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.sudoku-board {
+  display: grid;
+  grid-template-columns: repeat(9, min(8.4vw, 42px));
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 25px #39ffb018;
+}
+
+.sudoku-cell {
+  width: min(8.4vw, 42px);
+  height: min(8.4vw, 42px);
+  padding: 0;
+  text-align: center;
+  display: grid;
+  place-items: center;
+  background: #071516;
+  border: 1px solid #17483f;
+  color: var(--accent);
+  font:
+    0.95rem "Share Tech Mono",
+    monospace;
+  cursor: pointer;
+}
+
+.sudoku-cell:nth-child(3n) {
+  border-right: 2px solid #399b7c;
+}
+
+.sudoku-cell:nth-child(n + 19):nth-child(-n + 27),
+.sudoku-cell:nth-child(n + 46):nth-child(-n + 54) {
+  border-bottom: 2px solid #399b7c;
+}
+
+.sudoku-cell.given {
+  color: #d9f7ed;
+  font-weight: bold;
+  background: #102b29;
+}
+
+.sudoku-cell.selected {
+  outline: 2px solid var(--accent);
+  z-index: 1;
+  background: #164637;
+}
+
+/* Sudoku Number Pad */
+
+.number-pad {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.number-pad button {
+  width: 38px;
+  height: 38px;
+  background: #071516;
+  border: 1px solid #1d6654;
+  color: var(--accent);
+  cursor: pointer;
+  font-family: "Share Tech Mono", monospace;
+}
+
+.number-pad button:hover {
+  background: #12392f;
+}
+
+/* =========================================================
+   CHESS
+   ========================================================= */
+
+.chess-wrap {
+  width: min(100%, 520px);
+  margin: auto;
+}
+
+.chess-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: 100%;
+  aspect-ratio: 1;
+  border: 2px solid #2b8d70;
+  box-shadow: 0 0 35px #39ffb01c;
+}
+
+.chess-square {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  cursor: pointer;
+  font-family: "Segoe UI Symbol", "DejaVu Sans", serif;
+  font-size: clamp(1.55rem, 6vw, 3.1rem);
+  line-height: 1;
+}
+
+.chess-square.light {
+  background: #b7d9c8;
+  color: #10241f;
+}
+
+.chess-square.dark {
+  background: #24584c;
+  color: #f0fff8;
+}
+
+.chess-square.white-piece {
+  text-shadow:
+    0 1px 1px #06110e,
+    0 0 2px #06110e;
+}
+
+.chess-square.black-piece {
+  text-shadow: 0 1px 2px #b7d9c8;
+}
+
+.chess-square.selected {
+  box-shadow: inset 0 0 0 4px #ff4cc9;
+}
+
+.chess-square.target:after {
+  content: "";
+  position: absolute;
+  width: 22%;
+  height: 22%;
+  border-radius: 50%;
+  background: #39ffb0;
+  box-shadow: 0 0 12px #39ffb0;
+}
+
+.chess-square.target:has(.white-piece):after,
+.chess-square.target:has(.black-piece):after {
+  width: 86%;
+  height: 86%;
+  background: transparent;
+  border: 4px solid #ff4cc9;
+}
+
+.chess-coordinates {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #6c9b8e;
+  font:
+    0.58rem "Share Tech Mono",
+    monospace;
+  margin-top: 10px;
+}
+
+/* =========================================================
+   PICTURE PUZZLE
+   ========================================================= */
+
+.picture-board {
+  width: min(100%, 390px);
+  aspect-ratio: 1;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 5px;
+  background: #0b201e;
+  border: 1px solid #267b63;
+  box-shadow: 0 0 35px #39ffb018;
+}
+
+.picture-tile {
+  border: 1px solid #36ad84;
+  background-image: url("../assets/puzzle-city.svg");
+  background-size: 300% 300%;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  min-width: 0;
+  transition: filter 0.15s;
+}
+
+.picture-tile:hover {
+  filter: brightness(1.25);
+  border-color: #ff4cc9;
+}
+
+.picture-tile.empty {
+  background: #030909;
+  border: 1px dashed #1a4b40;
+  cursor: default;
+  box-shadow: inset 0 0 22px #000;
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.game-panel button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   RESPONSIVE GAME LAYOUT — 600px
+   ========================================================= */
+
+@media (max-width: 600px) {
+  .game-panel {
+    padding: 18px 12px;
+  }
+
+  .game-heading {
+    align-items: flex-start;
+  }
+
+  .game-heading h2 {
+    font-size: 1.35rem;
+  }
+
+  .game-heading .small-button {
+    white-space: nowrap;
+    padding: 9px 8px;
+    font-size: 0.62rem;
+  }
+
+  .game-tabs {
+    gap: 6px;
+  }
+
+  .game-tab {
+    padding: 9px 10px;
+    font-size: 0.63rem;
+  }
+
+  .game-actions {
+    flex-direction: column;
+  }
+
+  .chess-coordinates {
+    font-size: 0.48rem;
+  }
+
+  .sudoku-board {
+    grid-template-columns: repeat(9, min(9vw, 34px));
+  }
+
+  .sudoku-cell {
+    width: min(9vw, 34px);
+    height: min(9vw, 34px);
+  }
+}
+
+/* =========================================================
+   CHESS + PUZZLE INTERFACE UPGRADES
+   ========================================================= */
+
+.game-panel {
+  border-radius: 4px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--panel) 96%, #073c3a),
+    var(--bg)
+  );
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+}
+
+.game-tab {
+  border-radius: 2px;
+  background: var(--panel);
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.game-tab.active {
+  background: color-mix(in srgb, var(--accent) 12%, var(--panel));
+  color: var(--accent);
+}
+
+/* Chess and Puzzle Toolbars */
+
+.chess-toolbar,
+.puzzle-toolbar {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--panel) 82%, transparent);
+}
+
+.chess-toolbar label,
+.puzzle-toolbar label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font:
+    0.58rem "Share Tech Mono",
+    monospace;
+  letter-spacing: 0.1em;
+}
+
+.chess-toolbar select,
+.puzzle-toolbar select {
+  min-height: 36px;
+  min-width: 118px;
+  padding: 7px 9px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  font:
+    0.65rem "Share Tech Mono",
+    monospace;
+}
+
+/* Chess Engine Status */
+
+.engine-state {
+  margin-left: auto;
+  color: #d7a85d;
+  font:
+    0.58rem "Share Tech Mono",
+    monospace;
+}
+
+.engine-state.online {
+  color: var(--accent);
+}
+
+/* Chess Layout */
+
+.chess-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 540px) minmax(170px, 1fr);
+  gap: 25px;
+  align-items: start;
+  max-width: 850px;
+  margin: auto;
+}
+
+.chess-wrap {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.chess-turn {
+  font:
+    0.65rem "Share Tech Mono",
+    monospace;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  padding: 8px 0;
+}
+
+/* Enhanced Chessboard */
+
+.chess-board {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 5px solid #164f49;
+  outline: 1px solid #51e5d0;
+  box-shadow:
+    0 0 0 1px #0a2223,
+    0 0 38px #1bcdb22b,
+    inset 0 0 22px #0b2626;
+  gap: 0;
+  background: #153e3b;
+}
+
+.chess-square {
+  border-radius: 0;
+  aspect-ratio: 1;
+  transition:
+    filter 0.13s,
+    box-shadow 0.13s;
+  background-image: linear-gradient(135deg, #ffffff0a, transparent 55%);
+}
+
+.chess-square.light {
+  background-color: #c4eadb;
+  color: #123a36;
+}
+
+.chess-square.dark {
+  background-color: #28665c;
+  color: #f1fff9;
+}
+
+.chess-square.white-piece {
+  color: #f3fff9;
+  text-shadow:
+    0 2px 1px #153d36,
+    0 0 4px #173d36;
+  font-family: "DejaVu Sans", serif;
+  font-weight: 700;
+}
+
+.chess-square.black-piece {
+  color: #092d2a;
+  text-shadow:
+    0 1px 0 #b4e6d6,
+    0 0 2px #d6fff0;
+  font-family: "DejaVu Sans", serif;
+  font-weight: 700;
+}
+
+.chess-square.selected {
+  box-shadow:
+    inset 0 0 0 4px #ff70d2,
+    inset 0 0 22px #ff70d255;
+  z-index: 2;
+}
+
+.chess-square.target:after {
+  width: 23%;
+  height: 23%;
+  background: #aaffdf;
+  box-shadow: 0 0 15px #5fffd3;
+}
+
+.chess-square.target:has(.white-piece):after,
+.chess-square.target:has(.black-piece):after {
+  width: 84%;
+  height: 84%;
+  border: 4px solid #ff76d7;
+  background: transparent;
+}
+
+.chess-square:hover {
+  filter: brightness(1.12);
+}
+
+/* Chess Coordinates and Actions */
+
+.chess-coordinates {
+  color: var(--muted);
+}
+
+.chess-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.captured-pieces {
+  font:
+    0.7rem "Share Tech Mono",
+    monospace;
+  color: var(--muted);
+  min-height: 1.3em;
+}
+
+/* Chess Move History */
+
+.move-panel {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 15px;
+  min-height: 280px;
+  max-height: 520px;
+  overflow: auto;
+}
+
+.move-panel h3 {
+  font:
+    0.7rem "Share Tech Mono",
+    monospace;
+  color: var(--accent);
+  letter-spacing: 0.14em;
+  margin: 0 0 12px;
+}
+
+.move-panel ol {
+  padding-left: 28px;
+  margin: 0;
+  color: var(--text);
+  font:
+    0.76rem "Share Tech Mono",
+    monospace;
+}
+
+.move-panel li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.move-panel li span {
+  color: var(--accent);
+}
+
+.move-panel .game-hint {
+  text-align: left;
+  line-height: 1.7;
+}
+
+/* Enhanced Picture Puzzle */
+
+.picture-board {
+  --puzzle-cols: 3;
+  --puzzle-rows: 3;
+
+  width: min(100%, 520px);
+  aspect-ratio: var(--puzzle-cols) / var(--puzzle-rows);
+  grid-template-columns: repeat(var(--puzzle-cols), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--puzzle-rows), minmax(0, 1fr));
+  gap: 3px;
+  padding: 5px;
+  border: 1px solid #50d9c1;
+  background: #0b2826;
+  box-shadow: 0 0 36px #39ffb01e;
+}
+
+.picture-tile {
+  background-repeat: no-repeat;
+  border: 1px solid #65b9a7;
+  background-color: #16443e;
+  min-height: 0;
+}
+
+.picture-tile.empty {
+  background: #061211;
+  border: 1px dashed #347c70;
+}
+
+/* Puzzle Statistics and Preview */
+
+.puzzle-stats {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  color: var(--accent);
+  font:
+    0.65rem "Share Tech Mono",
+    monospace;
+  margin: 12px 0;
+}
+
+.picture-preview-wrap {
+  width: min(100%, 300px);
+  margin: 18px auto;
+  border: 1px solid var(--accent);
+  padding: 5px;
+}
+
+.picture-preview-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.picture-source {
+  text-align: center;
+  color: var(--muted);
+  font:
+    0.6rem "Share Tech Mono",
+    monospace;
+  overflow-wrap: anywhere;
+}
+
+/* Victory Status */
+
+.game-status.victory {
+  color: #b5f9d8;
+  text-shadow: 0 0 20px #53ffb0;
+}
+
+/* Light Theme Chess Frame */
+
+body.light .chess-board,
+html.light-theme .chess-board {
+  border-color: #4b9990;
+  outline-color: #168b80;
+}
+
+/* Disabled Game Controls */
+
+.game-panel button:disabled {
+  opacity: 0.75;
+}
+
+/* =========================================================
+   RESPONSIVE CHESS + PUZZLE LAYOUT — 760px
+   ========================================================= */
+
+@media (max-width: 760px) {
+  .chess-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .move-panel {
+    max-height: 190px;
+  }
+
+  .engine-state {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .chess-toolbar,
+  .puzzle-toolbar {
+    align-items: stretch;
+  }
+
+  .chess-toolbar label,
+  .puzzle-toolbar label {
+    flex: 1 1 130px;
+  }
+
+  .puzzle-toolbar .small-button {
+    flex: 1;
+  }
+}
+
+/* =========================================================
+   PLAYGROUND — LIGHT THEME
+   ========================================================= */
+
+/* Game Panels */
+
+html.light-theme .game-panel {
+  background: linear-gradient(145deg, #ffffff, #edf7f3);
+
+  border-color: var(--line);
+  box-shadow: 0 15px 45px rgba(24, 68, 57, 0.08);
+}
+
+/* Game Tabs and Buttons */
+
+html.light-theme .game-tabs .game-tab,
+html.light-theme .game-tabs .small-button {
+  background: #f7fcfa;
+  border-color: #b5d5cb;
+  color: #42645a;
+}
+
+/* Tic-Tac-Toe */
+
+html.light-theme .ttt-cell {
+  background: linear-gradient(145deg, #ffffff, #e9f5f0);
+
+  border-color: #b5d5cb;
+}
+
+html.light-theme .ttt-cell:hover:not(:disabled) {
+  background: #e5f6ef;
+}
+
+/* Sudoku */
+
+html.light-theme .sudoku-cell {
+  background: #ffffff;
+  border-color: #c5ddd4;
+  color: #087f79;
+}
+
+html.light-theme .sudoku-cell.given {
+  background: #e4f2ec;
+  color: #244e43;
+}
+
+html.light-theme .sudoku-cell.selected {
+  background: #ccebe0;
+}
+
+/* Sudoku Number Buttons */
+
+html.light-theme .number-pad button {
+  background: #ffffff;
+  border-color: #b5d5cb;
+  color: #087f79;
+}
+
+html.light-theme .number-pad button:hover {
+  background: #e8f7f1;
+}
+
+/* Picture Puzzle */
+
+html.light-theme .picture-board {
+  background: #e0f2ec;
+  border-color: #73b6a7;
+  box-shadow: 0 0 25px rgba(8, 127, 121, 0.1);
+}
+
+html.light-theme .picture-tile {
+  background-color: #d6eee6;
+  border-color: #86bbaa;
+}
+
+html.light-theme .picture-tile.empty {
+  background: #f5fbf8;
+  border-color: #9abfb3;
+  box-shadow: inset 0 0 15px rgba(24, 68, 57, 0.06);
+}
+
+/* Chessboard Outer Frame */
+
+html.light-theme .chess-board {
+  background: #e4f2ed;
+  border-color: #4b9990;
+  box-shadow: 0 0 25px rgba(8, 127, 121, 0.12);
+}
+
+/* Keep the existing chess square design intact. */
+
+/* Game Status and Instructions */
+
+html.light-theme .game-hint {
+  color: #54746a;
+}
+
+html.light-theme .engine-state {
+  color: #8d641f;
+}
+
+html.light-theme .game-status.victory {
+  color: #087f53;
+  text-shadow: none;
+}
+
+/* =========================================================
+   PLAYGROUND BUTTONS — COMPLETE LIGHT MODE FIX
+   ========================================================= */
+
+/* All Game Buttons */
+
+html.light-theme .game-panel button,
+html.light-theme .game-tabs button,
+html.light-theme .game-controls button,
+html.light-theme .game-actions button,
+html.light-theme .game-menu button,
+html.light-theme .number-pad button {
+  background: linear-gradient(145deg, #ffffff, #eaf5f0);
+
+  color: #176b5b;
+  border: 1px solid #b8d9cd;
+
+  box-shadow: 0 3px 10px rgba(20, 80, 65, 0.07);
+}
+
+/* Button Hover */
+
+html.light-theme .game-panel button:hover,
+html.light-theme .game-tabs button:hover,
+html.light-theme .game-controls button:hover,
+html.light-theme .game-actions button:hover,
+html.light-theme .game-menu button:hover,
+html.light-theme .number-pad button:hover {
+  background: linear-gradient(145deg, #dff5eb, #ccebe0);
+
+  color: #075c4c;
+  border-color: #55a993;
+}
+
+/* Active / Selected Buttons */
+
+html.light-theme .game-panel button.active,
+html.light-theme .game-tabs button.active,
+html.light-theme .game-panel button[aria-pressed="true"],
+html.light-theme .game-tabs button[aria-pressed="true"] {
+  background: #c9ebdd;
+  color: #075c4c;
+  border-color: #26977b;
+}
+
+/* Disabled Buttons */
+
+html.light-theme .game-panel button:disabled {
+  background: #edf3f0;
+  color: #91a49c;
+  border-color: #d6e3dd;
+  opacity: 0.8;
+}
+
+/* Input and Dropdown Controls */
+
+html.light-theme .game-panel input,
+html.light-theme .game-panel select,
+html.light-theme .game-panel textarea {
+  background: #ffffff;
+  color: #244e43;
+  border-color: #b8d9cd;
+}
+
+/* Button Keyboard Focus */
+
+html.light-theme .game-panel button:focus-visible {
+  outline: 2px solid #078b78;
+  outline-offset: 3px;
+}

@@ -1,0 +1,499 @@
+<!doctype html>
+<!-- KRPJ PORTFOLIO PAGE: PLAYGROUND.
+     Shared profile/content data lives in data/site-data.js;
+     layout styles live in css/.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta
+      name="description"
+      content="A cyberpunk-inspired browser arcade by Pradeep Jha."
+    />
+    <meta name="theme-color" content="#050b0a" />
+
+    <title>Playground — KRPJ</title>
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Theme preload -->
+    <script id="krpj-theme-preload">
+      try {
+        if (localStorage.getItem("krpj-theme") === "light") {
+          document.documentElement.classList.add("light-theme");
+        }
+      } catch (e) {}
+    </script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/games.css" />
+  </head>
+
+  <body data-interface="neon-afterdark">
+    <!-- =========================
+         SITE HEADER
+    ========================== -->
+    <header class="site-header">
+      <a class="brand" href="index.html"> KRPJ<span>.</span> </a>
+
+      <button
+        class="menu-toggle"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="services.html">Services</a>
+        <a href="personal.html">Personal</a>
+        <a class="active" href="playground.html">Playground</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <button
+        class="theme-toggle"
+        aria-label="Toggle colour theme"
+        title="Toggle theme"
+      >
+        ◐
+      </button>
+    </header>
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+    <main>
+      <!-- Page Hero -->
+      <section class="page-hero wrap">
+        <p class="eyebrow">
+          <span class="pulse"></span>
+          SIMULATION BAY / 05
+        </p>
+
+        <h1>
+          Enter the<br />
+          <em>playground.</em>
+        </h1>
+
+        <p class="page-intro">
+          Five small experiments in strategy, reflex and logic. Choose a module,
+          start a session, and disconnect whenever you like.
+        </p>
+
+        <div class="hero-meta">
+          <span>
+            <i></i>
+            SYSTEM ONLINE
+          </span>
+
+          <span>LOCAL PLAY · NO ACCOUNT REQUIRED</span>
+        </div>
+      </section>
+
+      <!-- =========================
+             GAME SECTION
+        ========================== -->
+      <section class="section wrap">
+        <!-- Game Navigation Tabs -->
+        <div class="game-tabs" role="tablist" aria-label="Choose a game">
+          <button
+            class="game-tab active"
+            data-game="tictactoe"
+            role="tab"
+            aria-selected="true"
+          >
+            01 / Tic-Tac-Toe
+          </button>
+
+          <button
+            class="game-tab"
+            data-game="snake"
+            role="tab"
+            aria-selected="false"
+          >
+            02 / Snake
+          </button>
+
+          <button
+            class="game-tab"
+            data-game="sudoku"
+            role="tab"
+            aria-selected="false"
+          >
+            03 / Sudoku
+          </button>
+
+          <button
+            class="game-tab"
+            data-game="chess"
+            role="tab"
+            aria-selected="false"
+          >
+            04 / Chess
+          </button>
+
+          <button
+            class="game-tab"
+            data-game="picture"
+            role="tab"
+            aria-selected="false"
+          >
+            05 / Picture Puzzle
+          </button>
+        </div>
+
+        <!-- =========================
+                 GAME 01: TIC-TAC-TOE
+            ========================== -->
+        <div class="game-panel active" id="game-tictactoe" role="tabpanel">
+          <div class="game-heading">
+            <div>
+              <p class="eyebrow">01 / NEURAL DUEL</p>
+
+              <h2 data-game-title="tictactoe">Tic-Tac-Toe</h2>
+
+              <p class="muted" data-game-instruction="tictactoe">
+                You are X. The computer plays O. Try to outthink the system.
+              </p>
+            </div>
+
+            <button class="small-button" id="ttt-reset">REBOOT ↻</button>
+          </div>
+
+          <p class="game-status" id="ttt-status" aria-live="polite">
+            Your move — X
+          </p>
+
+          <div
+            class="ttt-board"
+            id="ttt-board"
+            aria-label="Tic-Tac-Toe board"
+          ></div>
+
+          <p class="game-hint">
+            PLAYER <b>X</b>
+            <span>VS</span>
+            COMPUTER <b>O</b>
+            · THE COMPUTER USES MINIMAX STRATEGY
+          </p>
+        </div>
+
+        <!-- =========================
+                 GAME 02: SNAKE
+            ========================== -->
+        <div class="game-panel" id="game-snake" role="tabpanel">
+          <div class="game-heading">
+            <div>
+              <p class="eyebrow">02 / REFLEX PROTOCOL</p>
+
+              <h2 data-game-title="snake">Snake</h2>
+
+              <p class="muted" data-game-instruction="snake">
+                Collect energy nodes. Avoid the walls and your own trail.
+              </p>
+            </div>
+
+            <button class="small-button" id="snake-start">
+              START / RESTART
+            </button>
+          </div>
+
+          <p class="game-status" id="snake-status" aria-live="polite">
+            Awaiting input.
+          </p>
+
+          <canvas
+            id="snake-canvas"
+            width="400"
+            height="400"
+            aria-label="Snake game board"
+          ></canvas>
+
+          <p class="game-hint">CONTROLS: ARROW KEYS OR W A S D</p>
+        </div>
+
+        <!-- =========================
+                 GAME 03: SUDOKU
+            ========================== -->
+        <div class="game-panel" id="game-sudoku" role="tabpanel">
+          <div class="game-heading">
+            <div>
+              <p class="eyebrow">03 / LOGIC MATRIX</p>
+
+              <h2 data-game-title="sudoku">Sudoku</h2>
+
+              <p class="muted" data-game-instruction="sudoku">
+                Complete the grid. Select an empty cell, then enter a digit.
+              </p>
+            </div>
+
+            <button class="small-button" id="sudoku-new">RESET GRID ↻</button>
+          </div>
+
+          <p class="game-status" id="sudoku-status" aria-live="polite">
+            Select an empty cell to begin.
+          </p>
+
+          <div class="sudoku-wrap">
+            <div class="sudoku-board" id="sudoku-board"></div>
+
+            <div class="number-pad" id="number-pad"></div>
+          </div>
+        </div>
+
+        <!-- =========================
+                 GAME 04: CHESS
+            ========================== -->
+        <div class="game-panel" id="game-chess" role="tabpanel">
+          <div class="game-heading">
+            <div>
+              <p class="eyebrow">04 / STRATEGY ENGINE</p>
+
+              <h2 data-game-title="chess">Chess // Neural Opponent</h2>
+
+              <p class="muted" data-game-instruction="chess">
+                Play against the computer or switch to local two-player mode.
+              </p>
+            </div>
+
+            <div class="game-actions">
+              <button class="small-button" id="chess-undo">UNDO</button>
+
+              <button class="small-button" id="chess-reset">NEW GAME ↻</button>
+            </div>
+          </div>
+
+          <!-- Chess Settings -->
+          <div class="chess-toolbar">
+            <label>
+              MODE
+
+              <select id="chess-mode">
+                <option value="computer">VS COMPUTER</option>
+                <option value="local">LOCAL 2 PLAYER</option>
+              </select>
+            </label>
+
+            <label>
+              PLAY AS
+
+              <select id="chess-color">
+                <option value="w">WHITE</option>
+                <option value="b">BLACK</option>
+              </select>
+            </label>
+
+            <label>
+              DIFFICULTY
+
+              <select id="chess-difficulty">
+                <option value="beginner">BEGINNER</option>
+                <option value="easy">EASY</option>
+                <option value="medium" selected>MEDIUM</option>
+                <option value="hard">HARD</option>
+                <option value="expert">EXPERT</option>
+              </select>
+            </label>
+
+            <span id="chess-engine-state" class="engine-state">
+              ENGINE INITIALIZING…
+            </span>
+          </div>
+
+          <p class="game-status" id="chess-status" aria-live="polite">
+            White to move.
+          </p>
+
+          <!-- Chess Board and Move Panel -->
+          <div class="chess-layout">
+            <div class="chess-wrap">
+              <div class="chess-turn" id="chess-turn">TURN // WHITE</div>
+
+              <div
+                class="chess-board"
+                id="chess-board"
+                aria-label="Interactive chessboard"
+              ></div>
+
+              <div class="chess-coordinates">
+                <span> FULL RULES · CASTLING · EN PASSANT · PROMOTION </span>
+
+                <span>WHITE AT BOTTOM</span>
+              </div>
+
+              <div class="chess-actions">
+                <button class="small-button" id="chess-flip">FLIP BOARD</button>
+
+                <button class="small-button" id="chess-hint">HINT</button>
+
+                <button class="small-button" id="chess-resign">RESIGN</button>
+              </div>
+
+              <p class="captured-pieces" id="chess-captured">Captured pieces</p>
+            </div>
+
+            <!-- Move History -->
+            <aside class="move-panel">
+              <h3>MOVE LOG</h3>
+
+              <ol id="chess-history" aria-live="polite"></ol>
+
+              <p class="game-hint">
+                COMPUTER PLAY REQUIRES AN INTERNET CONNECTION TO LOAD STOCKFISH.
+                LOCAL TWO-PLAYER REMAINS AVAILABLE OFFLINE.
+              </p>
+            </aside>
+          </div>
+        </div>
+
+        <!-- =========================
+                 GAME 05: PICTURE PUZZLE
+            ========================== -->
+        <div class="game-panel" id="game-picture" role="tabpanel">
+          <div class="game-heading">
+            <div>
+              <p class="eyebrow">05 / VISUAL DECRYPTION</p>
+
+              <h2 data-game-title="picture">Picture Puzzle // Image Archive</h2>
+
+              <p class="muted" data-game-instruction="picture">
+                Restore an image by sliding adjacent tiles into the empty slot.
+              </p>
+            </div>
+
+            <button class="small-button" id="picture-shuffle">
+              NEW PUZZLE ↻
+            </button>
+          </div>
+
+          <!-- Puzzle Settings -->
+          <div class="puzzle-toolbar">
+            <label>
+              IMAGE ARCHIVE
+
+              <select id="picture-category">
+                <option value="random">RANDOM</option>
+                <option value="space">SPACE</option>
+                <option value="nebula">NEBULAE</option>
+                <option value="city">FUTURISTIC CITIES</option>
+                <option value="nature">NATURE</option>
+                <option value="ocean">OCEANS</option>
+                <option value="architecture">ARCHITECTURE</option>
+                <option value="technology">TECHNOLOGY</option>
+              </select>
+            </label>
+
+            <label>
+              GRID SIZE
+
+              <select id="picture-size">
+                <option value="easy">3 × 3 · 9 TILES</option>
+                <option value="normal">3 × 4 · 12 TILES</option>
+                <option value="challenging">3 × 5 · 15 TILES</option>
+                <option value="expert">4 × 4 · 16 TILES</option>
+                <option value="master">4 × 5 · 20 TILES</option>
+                <option value="random">RANDOM SIZE</option>
+              </select>
+            </label>
+
+            <button class="small-button" id="picture-new-image">
+              NEW IMAGE
+            </button>
+
+            <button class="small-button" id="picture-hint">HINT</button>
+
+            <button class="small-button" id="picture-preview-toggle">
+              PREVIEW
+            </button>
+          </div>
+
+          <!-- Puzzle Statistics -->
+          <div class="puzzle-stats">
+            <span id="picture-moves"> MOVES // 0 </span>
+
+            <span id="picture-timer"> TIME // 00:00 </span>
+          </div>
+
+          <p class="game-status" id="picture-status" aria-live="polite">
+            Arrange the image to restore the signal.
+          </p>
+
+          <!-- Puzzle Board -->
+          <div
+            class="picture-board"
+            id="picture-board"
+            aria-label="Sliding picture puzzle"
+          ></div>
+
+          <!-- Completed Image Preview -->
+          <div id="picture-preview-wrap" class="picture-preview-wrap" hidden>
+            <img id="picture-preview" alt="Completed puzzle image preview" />
+          </div>
+
+          <!-- Image Source -->
+          <a
+            class="picture-source"
+            id="picture-source"
+            href="assets/puzzle-city.svg"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Bundled local artwork
+          </a>
+
+          <p class="game-hint">
+            SOLVABLE SHUFFLE · VARIABLE GRID · WIKIMEDIA COMMONS OPEN IMAGE
+            ARCHIVE + OFFLINE FALLBACK
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================
+         SITE FOOTER
+    ========================== -->
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="brand" href="index.html"> KRPJ<span>.</span> </a>
+
+        <p>Session terminated. Return whenever you need a reset.</p>
+
+        <div class="footer-links">
+          <a href="https://github.com/krpj" target="_blank" rel="noreferrer">
+            GitHub ↗
+          </a>
+
+          <a href="mailto:krpj.osho@gmail.com"> Email ↗ </a>
+        </div>
+
+        <small> © <span data-year></span> Pradeep Jha </small>
+      </div>
+    </footer>
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+    <script src="data/site-data.js"></script>
+    <script src="js/main.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+
+    <script src="js/games.js"></script>
+  </body>
+</html>
