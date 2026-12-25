@@ -1,24 +1,78 @@
-
-Copyright (c) 2026 Pradeep Jha. All Rights Reserved.
-
-This website, including its original design, visual identity, layout,
-graphics, animations, styling, original source code and written content,
-is the intellectual property of Pradeep Jha.
-
-No permission is granted to copy, reproduce, modify, redistribute,
-republish, commercially exploit or create derivative works from any
-part of this website or its original design without prior written
-permission from the copyright holder.
-
-Viewing this website or accessing its publicly available source code
-does not grant any licence or ownership rights.
-
-Third-party libraries, fonts, images, software and other external
-resources are excluded from this notice and remain subject to their
-respective copyright notices, licences and terms of use.
-
-For permission or licensing enquiries, contact:
-
-Email: krpj.osho@gmail.com
-
+KRPJ PERSONAL PORTFOLIO — PROPRIETARY LICENCE
+Copyright (c) 2026 Pradeep Jha
 All rights reserved.
+
+1. OWNERSHIP
+
+The original source code, HTML structure, CSS, JavaScript, written content,
+visual design, layout, branding and locally created assets in this project
+(the "Original Materials") are owned by Pradeep Jha, except for material
+identified as third-party material in THIRD-PARTY-NOTICES.md or by its
+respective owner or source.
+
+2. PERMITTED ACCESS
+
+You may access and view this public repository and view the deployed website.
+This permission is limited to inspection and does not transfer ownership or
+create a general licence to reuse the Original Materials.
+
+3. RESTRICTIONS
+
+Unless you have received prior written permission from the copyright owner,
+you may not, to the extent permitted by applicable law:
+
+- Copy, republish, distribute or publicly display the Original Materials
+  outside the ordinary operation of viewing this repository or website.
+- Modify, adapt, translate or create derivative works from the Original
+  Materials.
+- Incorporate the Original Materials into another website, product,
+  application, template, theme or commercial or non-commercial project.
+- Sell, sublicense, rent or otherwise commercially exploit the Original
+  Materials.
+- Remove or alter copyright, authorship or proprietary notices contained
+  in the Original Materials.
+
+4. THIRD-PARTY MATERIAL
+
+This licence applies only to the Original Materials. It does not replace,
+limit or change any licence or terms that apply to third-party libraries,
+software, fonts, photographs, illustrations or other external material.
+Third-party components remain the responsibility of their respective
+copyright holders and must be used in accordance with their own licences.
+See THIRD-PARTY-NOTICES.md and the relevant upstream notices for details.
+
+In particular, images retrieved from Wikimedia Commons may have individual
+licence and attribution requirements. A Stockfish.js distribution is subject
+to its GPL-3.0 licence and must be handled under that licence when included
+or redistributed. No permission beyond the applicable third-party licence
+is granted by this file.
+
+5. NO WARRANTY
+
+The Original Materials are provided "as is", without warranty of any kind,
+express or implied, including but not limited to warranties of accuracy,
+merchantability, fitness for a particular purpose and non-infringement,
+to the extent permitted by applicable law.
+
+6. LIMITATION OF LIABILITY
+
+To the extent permitted by applicable law, the copyright owner will not be
+liable for any claim, damages or other liability arising from, out of or in
+connection with the use of, inability to use, or distribution of the Original
+Materials.
+
+7. LEGAL RIGHTS
+
+Nothing in this notice is intended to restrict rights or exceptions that
+cannot lawfully be restricted under applicable law.
+
+8. PERMISSION REQUESTS
+
+To request written permission to reuse or adapt the Original Materials,
+contact the copyright owner through the contact details published on the
+KRPJ website:
+https://krpj.github.io/krpj/
+
+This file is a project-specific proprietary notice. It is not an OSI-approved
+open-source licence and does not grant the rights associated with an
+open-source licence.
