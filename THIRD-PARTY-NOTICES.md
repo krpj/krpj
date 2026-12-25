@@ -1,26 +1,51 @@
-## Third-party Assets and Licences
+# Third-party software, fonts and image notices
 
-This is a static portfolio website. Third-party libraries, fonts, images, and other external resources remain subject to their respective licences and terms of use.
+KRPJ is a static portfolio website. The project includes or requests the third-party resources listed below. This file is an informational notice; it does not replace the upstream licence text or grant rights beyond those licences.
 
-Review the original licence and current terms before redistributing, modifying, or using any third-party resources.
+## Software and libraries
 
-| Dependency / Asset                                            | Purpose                                                                    | Licence / Terms                                                                                                                              |
-| ------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| [chess.js 0.10.3](https://github.com/jhlywa/chess.js)         | Chess move validation and game rules. Loaded from cdnjs.                   | BSD-2-Clause. Refer to the licence included with the exact version.                                                                          |
-| [Stockfish.js 19.0.2](https://github.com/nmrugg/stockfish.js) | WebAssembly-based chess computer opponent. Loaded on demand from jsDelivr. | GPL-3.0. Refer to the upstream `Copying.txt` and source repository.                                                                          |
-| [Wikimedia Commons](https://commons.wikimedia.org/)           | User-selected photographs and illustrations for picture puzzles.           | Each file has its own licence and attribution requirements. Available creator and licence information is displayed alongside puzzle sources. |
-| [Google Fonts](https://fonts.google.com/)                     | Typography, including Orbitron, Rajdhani, and Share Tech Mono.             | Each font is distributed under its respective open font licence. Check the individual font pages for details.                                |
-| `assets/puzzle-city.svg`                                      | Local fallback artwork for picture puzzles.                                | Project-local asset.                                                                                                                         |
-| `assets/favicon.svg`                                          | Website favicon.                                                           | Project-local asset.                                                                                                                         |
+| Component           | Use in KRPJ                                                                                      | Source                                 | Licence / required care                                                                                                                                                                               |
+| ------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| chess.js 0.10.3     | Chess rules and legal move validation; loaded by `playground.html` from cdnjs.                   | https://github.com/jhlywa/chess.js     | BSD-2-Clause. Retain the applicable copyright and licence notice when redistributing the library.                                                                                                     |
+| Stockfish.js 19.0.2 | Chess computer opponent; `js/games.js` expects a worker at `engine/stockfish-19-lite-single.js`. | https://github.com/nmrugg/stockfish.js | GPL-3.0. If Stockfish files are included or redistributed, follow the GPL-3.0 terms, including the applicable licence and corresponding-source obligations. Use matching files from the same release. |
 
-### Audio and Original Assets
+The Stockfish engine files are not included in every copy of this project. When they are not present, computer chess will not be available; local two-player chess remains an option.
 
-The website does not use film soundtracks, commercial game audio, or images scraped from Google Images.
+## Fonts
 
-Interface sounds are generated locally using the Web Audio API rather than relying on external audio recordings.
+The HTML pages request these font families from Google Fonts:
 
-### Important Notice
+- Orbitron
+- Rajdhani
+- Share Tech Mono
+- DM Mono
+- DM Sans
+- Playfair Display
 
-Third-party resources are not covered by the project's All Rights Reserved notice. Their original licences and attribution requirements continue to apply.
+These font families are distributed under their respective open font licences (commonly the SIL Open Font License). Consult each font's Google Fonts page and repository for the precise licence and notice applicable to the version being served:
 
-For further details, consult the respective upstream repositories and resource providers.
+- https://fonts.google.com/specimen/Orbitron
+- https://fonts.google.com/specimen/Rajdhani
+- https://fonts.google.com/specimen/Share+Tech+Mono
+- https://fonts.google.com/specimen/DM+Mono
+- https://fonts.google.com/specimen/DM+Sans
+- https://fonts.google.com/specimen/Playfair+Display
+
+## Images and other media
+
+### Wikimedia Commons
+
+The Picture Puzzle can request photographs and illustrations from Wikimedia Commons using its public API. Each file has its own creator, source page, licence and attribution conditions. KRPJ displays the available licence/creator information and links to the Commons file-description page when metadata is returned. Before reusing a Commons image outside the puzzle, open its file page and check the exact licence and attribution requirements.
+
+Wikimedia Commons: https://commons.wikimedia.org/
+
+### Project-local assets
+
+`assets/favicon.svg` and `assets/puzzle-city.svg` are local assets included with the KRPJ project. They are not external library files. The project's proprietary `LICENSE` applies to original project assets, except where a separate rights holder is identified.
+
+## Browser APIs
+
+The sound interface uses the browser's built-in Web Audio API to synthesize tones. No commercial soundtrack or external audio recording is bundled for this feature.
+
+---
+Third-party names and trademarks belong to their respective owners. All third-party components remain subject to their own licences and terms. If a particular file or dependency is updated, verify its current upstream notice before redistribution.
